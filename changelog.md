@@ -11,22 +11,22 @@
 
 - **Settings homepage:** The Settings home page has a new account card at the top with the account photo, name, SIM phone number and email. The account card is separated from Airplane mode, the Mobile Services row shows the current SIM operator, and the Password & Keys and Wallpaper & Styles rows use their new names. The Google mark and chevron line up with the right edge of the other summaries, menu rows use a consistent 60dp height with 8dp text padding, and values such as Battery, Storage, Focus Mode and About phone are right-aligned. Battery shows just the percentage and Storage shows free space (for example `22.4 GB free`). The search bar stays hidden until you pull down from the very top; pulling down moves the account card and menus down instead of covering them, and scrolling up fades the bar away gradually. Hiding it again returns the home page to its initial position. The list is clipped below the status bar, so rows no longer scroll over the clock or status icons. Using the Material 3 Expressive style, menu icons on the System, Network & Internet, Accessibility, Storage, Users, Focus Mode and Control Centre screens now use the same larger 40dp pastel circles as the home page; the Do Not Disturb icon in Focus Mode is red.
 
-  ![Settings homepage top, with the account card and search hidden](screenshots/settings-homepage.png)
-  ![Settings homepage bottom, from Apps to About phone](screenshots/settings-homepage-2.png)
-  ![Search revealed by pulling down from the very top](screenshots/settings-search.png)
+  ![Settings homepage top, with the account card and search hidden](https://raw.githubusercontent.com/kurdworld/lineageos_ota/main/screenshots/settings-homepage.png)
+  ![Settings homepage bottom, from Apps to About phone](https://raw.githubusercontent.com/kurdworld/lineageos_ota/main/screenshots/settings-homepage-2.png)
+  ![Search revealed by pulling down from the very top](https://raw.githubusercontent.com/kurdworld/lineageos_ota/main/screenshots/settings-search.png)
 
 <br>
 
 - **Vibration & haptics:** Vibration & haptics opens straight to individual intensity sliders for ring, notification, alarm, touch, media and keyboard instead of per-category on/off switches. Each slider controls Off/Low/Medium/High for that category independently, its Off and High labels sit either side of the slider track, the rows are compact, and the slider icons are accent-coloured. There is no separate Customise switch. Keyboard vibration strength now works on the KEY2 through the keyboard slider.
 
-  ![Vibration and haptics intensity sliders](screenshots/vibration-haptics.png)
+  ![Vibration and haptics intensity sliders](https://raw.githubusercontent.com/kurdworld/lineageos_ota/main/screenshots/vibration-haptics.png)
 
 <br>
 
 - **Background App Manager:** Control Centre > Background App Manager opens a new screen with a Background apps master switch, a Sort by dropdown and a switch for every installed app. Each app has three states: Allowed, Optimised (the platform default) or Restricted; the switch is on for Allowed and Optimised, and tapping an enabled row opens the three-choice dialog. Under each app name the subtext shows `Used: 0.1%` on the first line and `Background: Allowed`, `Background: Optimised` or `Background: Restricted` on the second. Turning the master switch off snapshots each app's choice and restricts every listed app; turning it back on restores those choices. Sort by offers App name (A–Z), Restricted apps first, Optimised apps first, Allowed apps first and Background usage (high to low), and the row summarises the selected order. The screen uses Android's `RUN_ANY_IN_BACKGROUND` app-op, the same restriction used by Battery Saver and the app info battery screen. App-op writes run one at a time on a background thread, and the master switch is disabled while they are applied. The separate App battery usage entry in Apps was removed.
 
-  ![Background App Manager with the master switch, Sort by and per-app states](screenshots/background-app-manager.png)
-  ![Allowed, Optimised and Restricted choices for an app](screenshots/background-app-manager-modes.png)
+  ![Background App Manager with the master switch, Sort by and per-app states](https://raw.githubusercontent.com/kurdworld/lineageos_ota/main/screenshots/background-app-manager.png)
+  ![Allowed, Optimised and Restricted choices for an app](https://raw.githubusercontent.com/kurdworld/lineageos_ota/main/screenshots/background-app-manager-modes.png)
 
 <br>
 
@@ -38,23 +38,23 @@
 
   Searching Settings for any of these opens it in Control Centre. Notifications stays on the home page, now grouped into App notifications, Privacy & lock screen, Alerts & behaviour and System, with coloured icons.
 
-  ![Control Centre menu with its section headers and pastel icons](screenshots/central-management.png)
-  ![Permission manager grouped into sections with coloured icons](screenshots/central-management-permission-manager.png)
-  ![Special app access grouped into Display & alerts, Device & connectivity, and Files, apps & data](screenshots/central-management-special-app-access.png)
-  ![Background App Manager opened from Control Centre](screenshots/central-management-background-app-manager.png)
-  ![Restrict USB options](screenshots/central-management-restrict-usb.png)
+  ![Control Centre menu with its section headers and pastel icons](https://raw.githubusercontent.com/kurdworld/lineageos_ota/main/screenshots/central-management.png)
+  ![Permission manager grouped into sections with coloured icons](https://raw.githubusercontent.com/kurdworld/lineageos_ota/main/screenshots/central-management-permission-manager.png)
+  ![Special app access grouped into Display & alerts, Device & connectivity, and Files, apps & data](https://raw.githubusercontent.com/kurdworld/lineageos_ota/main/screenshots/central-management-special-app-access.png)
+  ![Background App Manager opened from Control Centre](https://raw.githubusercontent.com/kurdworld/lineageos_ota/main/screenshots/central-management-background-app-manager.png)
+  ![Restrict USB options](https://raw.githubusercontent.com/kurdworld/lineageos_ota/main/screenshots/central-management-restrict-usb.png)
 
 <br>
 
 - **Focus Mode:** Modes is renamed Focus Mode and moves on the Settings home page to directly below Sound & vibration. The Focus Mode screen and Settings search use the new name.
 
-  ![Focus Mode directly below Sound & Vibration](screenshots/settings-focus-modes.png)
+  ![Focus Mode directly below Sound & Vibration](https://raw.githubusercontent.com/kurdworld/lineageos_ota/main/screenshots/settings-focus-modes.png)
 
 <br>
 
 - **Keyboard touchpad:** One-finger swipes scroll and fling like the retail firmware, with horizontal and vertical movement locked to one axis so a diagonal swipe does not scroll both ways. One-finger edge gestures can go Back, Home or Recent apps: swipe in from the left or right edge to go back, swipe up from the bottom edge to go home, or swipe up and pause for recent apps. Three-finger movement scrolls like any other touchpad swipe. The Keyboard touchpad and Keyboard scrolling Quick Settings tiles switch the surface and swipe scrolling on and off, and Settings > System > Touchpad > Reverse scrolling changes the swipe direction. The Touchpad screen explains the one-finger gestures.
 
-  ![Touchpad gesture help and scrolling options](screenshots/keyboard-touchpad.png)
+  ![Touchpad gesture help and scrolling options](https://raw.githubusercontent.com/kurdworld/lineageos_ota/main/screenshots/keyboard-touchpad.png)
 
 <br>
 
@@ -76,7 +76,7 @@
 
 - **Quick Settings colours:** The tiles use the same colours as the Settings home page instead of plain grey icons. The colours stay easy to read in both light and dark theme. Active tiles and the brightness slider follow the system theme colour instead of a fixed blue accent.
 
-  ![Quick Settings tiles with the new colours](screenshots/quick-settings-colours.png)
+  ![Quick Settings tiles with the new colours](https://raw.githubusercontent.com/kurdworld/lineageos_ota/main/screenshots/quick-settings-colours.png)
 
 <br>
 
@@ -90,13 +90,13 @@
 
 - **Lift to wake:** Lift the phone from a flat, face-up position and tilt it towards you to turn the screen on; a raise only counts after the phone has been resting still and flat, and the detector measures the total tilt from that resting pose (starts at 10°, confirms at 14° for 80 ms, or wakes immediately at 22°) so it works regardless of how the wake-up accelerometer is mounted. The gyroscope is not required. Tilt it back down towards the desk to turn it off again, unless you have touched the screen. Lying the phone on its side or moving a phone held upright towards or away from your face no longer wakes it. You can turn this off in Settings > Display > Lift to wake.
 
-  ![Lift to wake in Display settings](screenshots/lift-to-wake.png)
+  ![Lift to wake in Display settings](https://raw.githubusercontent.com/kurdworld/lineageos_ota/main/screenshots/lift-to-wake.png)
 
 <br>
 
 - **EXPERIMENTAL - Unified call history:** Phone Recents now shows WhatsApp calls alongside SIM calls: incoming, outgoing and missed voice and video calls, each with the WhatsApp icon, the WhatsApp name and the call type (`WhatsApp - Voice call` or `WhatsApp - Video call`). Missed WhatsApp calls are bold and counted on the Call history tab, and Dialer posts a missed-call notification with a **Call back** action. Tapping a WhatsApp row's call or video button, or that **Call back** action, starts the WhatsApp call straight away when WhatsApp lists the caller in Contacts (WhatsApp does this only when it is registered on this phone, not when it is linked to another phone). Otherwise it uses WhatsApp's own missed-call **Call back** while WhatsApp still shows it, or opens the caller's WhatsApp chat so the call is one tap away, or opens WhatsApp when the number is unknown. Dialer asks for notification access once on first launch so WhatsApp calls can be captured; the list refreshes automatically when a call is logged. Other VoIP apps appear the same way once they log calls to the unified call log, with their icon and name, and their call and video buttons return through the app's Telecom account where it supports it; if the app has not registered its account yet after a reboot, Dialer asks you to try again instead of falling back to the SIM.
 
-  ![WhatsApp voice and video calls in Phone Recents with the app icon, call type and missed-call badge](screenshots/unified-call-history.png)
+  ![WhatsApp voice and video calls in Phone Recents with the app icon, call type and missed-call badge](https://raw.githubusercontent.com/kurdworld/lineageos_ota/main/screenshots/unified-call-history.png)
 
 ## Fixes
 
