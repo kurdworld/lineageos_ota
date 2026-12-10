@@ -99,40 +99,21 @@
   ![WhatsApp voice and video calls in Phone Recents with the app icon, call type and missed-call badge](https://raw.githubusercontent.com/kurdworld/lineageos_ota/main/screenshots/unified-call-history.png)
 
 ## Fixes
-
 - **Boot:** The virtual navigation bar no longer flashes during boot on the KEY2, which has no on-screen navigation bar.
-
 - **Browsers:** Brave and Chromium tabs no longer crash on the 4.19 kernel; the sandboxed zygote ignores capabilities the kernel does not recognise, as the Java zygote already did.
-
 - **Calls:** Incoming WhatsApp, Signal and Telegram calls no longer end before you can answer them. Calls made over Wi-Fi or the internet now use the phone's proper call audio, so sound works correctly through the earpiece, speaker, wired headset and Bluetooth. Music playing over the car's Bluetooth call audio is paused when a VoIP call starts and resumed when it ends.
-
 - **Camera privacy:** Turning camera access off now keeps the camera off. Instead of switching the sensor to a black test pattern while it stayed powered, CameraService disconnects the app and returns `ERROR_CAMERA_DISABLED` until the camera is unblocked. Turning the camera off with the Quick Settings tile also ends a session that is already streaming, and switching between photo and video cannot reopen it.
-
 - **Display and timeout:** The screen turns off after 30 seconds by default; installs still carrying the old 30-minute, 60-second or 15-second default are migrated on the next boot. Car and desk dock modes no longer hold the screen awake while charging, and the Developer options Stay awake switch is off by default. Display size defaults to 380 dpi and font scale to 1.0.
-
 - **Encryption and key storage:** PIN and fingerprint verification stay hardware-backed through the QTI gatekeeper/keymaster TEE, and enrollment works after the encryption changes. TEE keystore keys work, and the keystore2 shared-secret handshake no longer retries the AOSP KeyMint 4.0 software service forever.
-
 - **Haptics:** Physical key and button feedback now uses full-amplitude waveforms for long press, virtual key, keyboard tap, context click and power long-press. Fingerprint unlock and reject also use the device's full-strength biometric constants with longer pulses, giving the motor time to spin up so the feedback is clearly felt.
-
 - **Navigation buttons and backlight:** The navigation buttons no longer blink on and off while the phone is charging and connected to Android Auto, and the physical keyboard backlight no longer flickers while the screen brightness changes. Setting the button light timeout to Disabled now keeps the buttons lit, and the brightness sliders follow your finger and reach full brightness at the end.
-
 - **Notification LED:** The notification LED colour picker previews the chosen colour while the screen is on.
-
 - **Recents blur:** Opening Recents and switching apps no longer stutters on the full-screen wallpaper blur. The render engine now blurs at half the previous linear resolution, cutting the blur work to roughly a quarter while the visible blur strength stays the same. Blur remains on in Recents, the notification shade and the rest of the UI.
-
 - **Responsiveness:** Touching the screen now holds both CPU clusters at 1.4 GHz or higher, with a memory bus floor, until the screen stops changing; the old touch boost ended after only 58 ms. Opening an app runs both clusters and the memory bus at full speed for up to 5 seconds, ending as soon as the app is drawn, and blur in the notification shade and Recents gets a GPU floor. Swiping between home screens and through Recents drops far fewer frames, and the clocks return to normal as soon as the phone is idle. Battery Saver limits still apply.
-
 - **Settings:** Choosing a Custom app in System > Buttons no longer crashes Settings. Pages that query the radio no longer freeze for about two seconds. Other Settings menus now use the same compact 60dp rows with 8dp text padding as the home page. The System > Gestures menu is no longer exposed, and One-handed mode and Circle to Search are removed from Settings as well.
-
 - **Setup Wizard:** Setup Wizard buttons are back to their normal size. The large Start and accessibility buttons, the footer buttons, and the theme and navigation toggles now match the rest of the system instead of being oversized.
-
 - **Tap to sleep:** The Tap to sleep option has been removed from Display settings, and the double-tap-to-sleep gesture is disabled by default.
-
 - **Touchpad:** Three-finger movement scrolls like any other swipe, and swiping no longer crashes the foreground app: the touchpad handler reads the reverse-scrolling setting as the current user instead of asking for another user's settings.
-
 - **Updater:** System update > Recent changes opens the rendered Markdown changelog from the `lineageos_ota` repository instead of the generic LineageOS device changes page.
-
 - **Video playback:** Moving a video on screen in apps such as X no longer stalls playback for about two seconds; the hardware decoder reconnects to its new surface with the correct generation number.
-
-- **Wi‑Fi calling and mobile data:** Mobile data works without Wi‑Fi because the IWLAN poll no longer stalls at `POWER_OFF`. Calls over Wi‑Fi no longer depend on experimental services, and outgoing Wi‑Fi calls now work in aeroplane mode with only Wi‑Fi connected. A permissions problem that could affect some carrier features has also been fixed.
-
+- **Wi-Fi calling and mobile data:** Mobile data works without Wi-Fi because the IWLAN poll no longer stalls at `POWER_OFF`. Calls over Wi-Fi no longer depend on experimental services, and outgoing Wi-Fi calls now work in aeroplane mode with only Wi-Fi connected. A permissions problem that could affect some carrier features has also been fixed.
