@@ -4,7 +4,7 @@
 
 - **Encryption & Upgrades:**
   - **Hardware-Backed Security:** Storage encryption uses the device's hardware security chip for stronger data protection. Apps can also store their cryptographic keys in secure hardware, though apps requiring strict hardware attestation (such as certain banking apps) may still fail to run.
-  - **In-Place Upgrades:** Upgrading from LineageOS 22.2 preserves your existing data, though backing up with SeedVault beforehand is still recommended. ROMs by [@zzach](https://github.com/zapaca) and [@krab-ubica](https://github.com/tim-ecoder) can also upgrade in place—[@zzach](https://github.com/zapaca) has already verified a successful migration from his own ROM.
+  - **In-Place Upgrades:** Upgrading from LineageOS 22.2 preserves your existing data, though backing up with SeedVault beforehand is still recommended. ROMs by [@zzach](https://github.com/zapaca) can also upgrade in place—[@zzach](https://github.com/zapaca) has already verified a successful migration from his own ROM.
   - **Downgrade Warning:** Downgrading from Android 17 or 16 to 15 is not recommended and will fail. If you need to downgrade, you must perform a full data wipe and restore from a backup.
 
 
