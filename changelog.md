@@ -1,167 +1,118 @@
-# Changelog
-
-*Unofficial build · athena · SDM660*
-
-LineageOS 24.0 for the BlackBerry KEY2. Every feature, fix and security change in this release, presented in one place.
-
-- Android **17**
-- Kernel **4.19.325-cip137-st21**
-- Signed **release-keys**
-- Feed **lineageos_ota**
-
-## Contents
-
-- [New features](#new-features)
-- [Fixes](#fixes)
-- [Updater](#updater)
-- [Security and certification](#security-and-certification)
+# Changelog — BlackBerry KEY2 (athena)
 
 ## New features
 
-Keyboard, button and diagnostic improvements built specifically for the KEY2 hardware.
+- **Encryption & Upgrades:**
+  - **Hardware-Backed Security:** Storage encryption uses the device's hardware security chip for stronger data protection. Apps can also store their cryptographic keys in secure hardware, though apps requiring strict hardware attestation (such as certain banking apps) may still fail to run.
+  - **In-Place Upgrades:** Upgrading from LineageOS 22.2 preserves your existing data, though backing up with SeedVault beforehand is still recommended. ROMs by [@zzach](https://github.com/zapaca) and [@krab-ubica](https://github.com/tim-ecoder) can also upgrade in place—[@zzach](https://github.com/zapaca) has already verified a successful migration from his own ROM.
+  - **Downgrade Warning:** Downgrading from Android 17 or 16 to 15 is not recommended and will fail. If you need to downgrade, you must perform a full data wipe and restore from a backup.
 
-### Notification LED
+<br>
 
-- The colour picker previews the chosen colour with the screen on.
+- **Settings homepage:** The Settings home page has a new account card at the top with the account photo, name, SIM phone number and email. The account card is separated from Airplane mode, the Mobile Services row shows the current SIM operator, and the Password & Keys and Wallpaper & Styles rows use their new names. The Google mark and chevron line up with the right edge of the other summaries, menu rows use a consistent 60dp height with 8dp text padding, and values such as Battery, Storage, Focus Mode and About phone are right-aligned. Battery shows just the percentage and Storage shows free space (for example `22.4 GB free`). The search bar stays hidden until you pull down from the very top; pulling down moves the account card and menus down instead of covering them, and scrolling up fades the bar away gradually. Hiding it again returns the home page to its initial position. The list is clipped below the status bar, so rows no longer scroll over the clock or status icons. Using the Material 3 Expressive style, menu icons on the System, Network & Internet, Accessibility, Storage, Users, Focus Mode and Control Centre screens now use the same larger 40dp pastel circles as the home page; the Do Not Disturb icon in Focus Mode is red.
 
-### Power button
+  ![Settings homepage top, with the account card and search hidden](screenshots/settings-homepage.png)
+  ![Settings homepage bottom, from Apps to About phone](screenshots/settings-homepage-2.png)
+  ![Search revealed by pulling down from the very top](screenshots/settings-search.png)
 
-- "Long press for torch" is available again in System > Buttons > Power button.
-- Double press can launch any installed app, not just Camera or Wallet.
-- System > Gestures > Double press power button > Custom app opens the app picker straight away; the separate App row is gone.
-- The Custom app row shows the chosen app's name.
+<br>
 
-### Diagnostics
+- **Vibration & haptics:** Vibration & haptics opens straight to individual intensity sliders for ring, notification, alarm, touch, media and keyboard instead of per-category on/off switches. Each slider controls Off/Low/Medium/High for that category independently, its Off and High labels sit either side of the slider track, the rows are compact, and the slider icons are accent-coloured. There is no separate Customise switch. Keyboard vibration strength now works on the KEY2 through the keyboard slider.
 
-- BlackBerry Settings > Troubleshooting > Collect logs produces a bug report.
+  ![Vibration and haptics intensity sliders](screenshots/vibration-haptics.png)
 
-### Keyboard and lock screen
+<br>
 
-- Typing the PIN on the physical keyboard opens the lock screen bouncer.
-- Alt+Enter, Shift+Space, Ctrl and SYM switch input methods as configured.
+- **Background App Manager:** Control Centre > Background App Manager opens a new screen with a Background apps master switch, a Sort by dropdown and a switch for every installed app. Each app has three states: Allowed, Optimised (the platform default) or Restricted; the switch is on for Allowed and Optimised, and tapping an enabled row opens the three-choice dialog. Under each app name the subtext shows `Used: 0.1%` on the first line and `Background: Allowed`, `Background: Optimised` or `Background: Restricted` on the second. Turning the master switch off snapshots each app's choice and restricts every listed app; turning it back on restores those choices. Sort by offers App name (A–Z), Restricted apps first, Optimised apps first, Allowed apps first and Background usage (high to low), and the row summarises the selected order. The screen uses Android's `RUN_ANY_IN_BACKGROUND` app-op, the same restriction used by Battery Saver and the app info battery screen. App-op writes run one at a time on a background thread, and the master switch is disabled while they are applied. The separate App battery usage entry in Apps was removed.
 
-### Button remapping
+  ![Background App Manager with the master switch, Sort by and per-app states](screenshots/background-app-manager.png)
+  ![Allowed, Optimised and Restricted choices for an app](screenshots/background-app-manager-modes.png)
 
-- "Custom app" is a new action in System > Buttons; choosing it opens the app picker straight away.
-- Every button trigger keeps its own custom app, so changing one does not affect the others.
-- The trigger summary shows the chosen app as `Custom App: <app>`.
-- Custom app pickers use the same icon rows everywhere: System > Buttons, Settings > Keyboard and the double-press power gesture.
-- The separate "Custom app action" section and the Buttons double-press power rows are gone.
-- The Function key has a single Action row instead of separate short, long and double press rows; it offers Default, Ctrl, Tab, Super key and Custom app.
-- The old Function long-press choice is carried over to the single action automatically, and Function long and double presses follow the selected action.
+<br>
 
-### Physical keyboard
+- **Control Centre:** A new Control Centre menu (Control Center in US English) on the Settings home page, below VPN in the connectivity group, puts network, device, permission and battery controls in one place. Its summary reads Network, devices, permissions & battery, and each entry uses the same Material 3 Expressive pastel-circle icons as the home page. It has four sections:
+  - **Network & Internet:** Hotspot & Tethering, Data Saver and Private DNS.
+  - **Other Devices:** USB and Connection Preferences (Bluetooth, Android Auto, NFC).
+  - **Permissions & Security:** Permission manager (moved from Security and privacy), Special app access (moved from Apps) and Restrict USB (moved from Security). Permission manager groups permissions into Location & personal data, Communication, Media & sensors, and Health, alerts & more. Special app access is grouped into Display & alerts, Device & connectivity, and Files, apps & data. Restrict USB offers Deny USB connections, Allow USB connections when unlocked, and Always allow USB connections.
+  - **Battery:** Background App Manager (moved from Battery), unchanged with its single app list and Sort by.
 
-- Settings > Keyboard > Physical keyboard layout selects QWERTY, AZERTY or QWERTZ instead of the detected layout.
-- The layout is stored in Secure settings, so it applies immediately and survives reboots.
-- Settings > Keyboard > Hardware keys remaps Sym, Function and Convenience to Ctrl, Tab, Super or any installed app.
-- The Function key uses one action, while Sym and Convenience keep short, long and double press actions.
-- Each key stores its own custom app, so the three keys can launch three different apps.
-- The extra Sym and Convenience key app rows are gone; choosing Custom app on either key opens the app picker directly.
-- The Function key is delivered as Ctrl Right, so Ctrl remaps work in apps that only accept a real Ctrl.
-- The Function key's Super action works as a held modifier, so Super + key combinations reach the focused app.
+  Searching Settings for any of these opens it in Control Centre. Notifications stays on the home page, now grouped into App notifications, Privacy & lock screen, Alerts & behaviour and System, with coloured icons.
+
+  ![Control Centre menu with its section headers and pastel icons](screenshots/central-management.png)
+  ![Permission manager grouped into sections with coloured icons](screenshots/central-management-permission-manager.png)
+  ![Special app access grouped into Display & alerts, Device & connectivity, and Files, apps & data](screenshots/central-management-special-app-access.png)
+  ![Background App Manager opened from Control Centre](screenshots/central-management-background-app-manager.png)
+  ![Restrict USB options](screenshots/central-management-restrict-usb.png)
+
+<br>
+
+- **Focus Mode:** Modes is renamed Focus Mode and moves on the Settings home page to directly below Sound & vibration. The Focus Mode screen and Settings search use the new name.
+
+  ![Focus Mode directly below Sound & Vibration](screenshots/settings-focus-modes.png)
+
+<br>
+
+- **Keyboard touchpad:** One-finger swipes scroll and fling like the retail firmware, with horizontal and vertical movement locked to one axis so a diagonal swipe does not scroll both ways. One-finger edge gestures can go Back, Home or Recent apps: swipe in from the left or right edge to go back, swipe up from the bottom edge to go home, or swipe up and pause for recent apps. Three-finger movement scrolls like any other touchpad swipe. The Keyboard touchpad and Keyboard scrolling Quick Settings tiles switch the surface and swipe scrolling on and off, and Settings > System > Touchpad > Reverse scrolling changes the swipe direction. The Touchpad screen explains the one-finger gestures.
+
+  ![Touchpad gesture help and scrolling options](screenshots/keyboard-touchpad.png)
+
+<br>
+
+- **Hardware spacebar:** SPACE page-scrolls real content scrollers instead of acting as a confirm key, so pressing it cannot click whatever currently holds the invisible focus. On Settings this stops the spacebar from opening search from the homepage or pressing Back after entering a submenu. Space still types in text fields; lists, NestedScrollView pages and web pages scroll down by about a screen, Shift+Space or Alt+Space scrolls up, and Enter/DPad Center still activate the focused view. The lock-screen clock and the Smart Launcher page no longer move, because only views that are real scroll containers or view groups with a scroll range are scrolled. Alt+Space keeps scroll-up available when Shift+Space is assigned to the IME switcher; the switcher default remains Alt+Enter.
+
+<br>
+
+- **Hardware keyboard and buttons:** The Sym, Function and Convenience keys can be remapped in System > Buttons to Ctrl, Tab, Super or any installed app. Sym and Convenience keep separate short, long and double-press actions, Function has one action, and every trigger remembers its own custom app. The Function key works as a held Ctrl or Super modifier, so shortcuts reach the focused app. Alt+Enter opens the input-method picker (Shift+Space, Ctrl or SYM can be selected instead). Settings > Keyboard adds a physical layout override (QWERTY, AZERTY or QWERTZ), and the German QWERTZ mapping is corrected.
+
+<br>
+
+- **PIN entry:** Typing a PIN on the physical keyboard now wakes the phone and opens the PIN bouncer. Alt-layer letter keys type 1–9 in PIN and dial fields (W/E/R/S/D/F/Z/X/C), and Enhanced PIN privacy no longer lags because the dots and field width snap instead of animating for every key.
+
+<br>
+
+- **Power button:** System > Buttons > Power button offers Long press for torch again, and double-pressing power can launch any installed app through the same icon picker used by the other button actions.
+
+<br>
+
+- **Quick Settings colours:** The tiles use the same colours as the Settings home page instead of plain grey icons. The colours stay easy to read in both light and dark theme. Active tiles and the brightness slider follow the system theme colour instead of a fixed blue accent.
+
+  ![Quick Settings tiles with the new colours](screenshots/quick-settings-colours.png)
+
+<br>
+
+- **Notification LED:** The notification LED colour picker previews the chosen colour while the screen is on.
+
+<br>
+
+- **Updater:** System update > Recent changes opens the rendered Markdown changelog from the `lineageos_ota` repository instead of the generic LineageOS device changes page.
+
+<br>
+
+- **Lift to wake:** Lift the phone from a flat, face-up position and tilt it towards you to turn the screen on; a raise only counts after the phone has been resting still and flat, and the detector measures the total tilt from that resting pose (starts at 10°, confirms at 14° for 80 ms, or wakes immediately at 22°) so it works regardless of how the wake-up accelerometer is mounted. The gyroscope is not required. Tilt it back down towards the desk to turn it off again, unless you have touched the screen. Lying the phone on its side or moving a phone held upright towards or away from your face no longer wakes it. You can turn this off in Settings > Display > Lift to wake.
+
+  ![Lift to wake in Display settings](screenshots/lift-to-wake.png)
+
+<br>
+
+- **EXPERIMENTAL - Unified call history:** Phone Recents now shows WhatsApp calls alongside SIM calls: incoming, outgoing and missed voice and video calls, each with the WhatsApp icon, the WhatsApp name and the call type (`WhatsApp - Voice call` or `WhatsApp - Video call`). Missed WhatsApp calls are bold and counted on the Call history tab, and Dialer posts a missed-call notification with a **Call back** action. Tapping a WhatsApp row's call or video button, or that **Call back** action, starts the WhatsApp call straight away when WhatsApp lists the caller in Contacts (WhatsApp does this only when it is registered on this phone, not when it is linked to another phone). Otherwise it uses WhatsApp's own missed-call **Call back** while WhatsApp still shows it, or opens the caller's WhatsApp chat so the call is one tap away, or opens WhatsApp when the number is unknown. Dialer asks for notification access once on first launch so WhatsApp calls can be captured; the list refreshes automatically when a call is logged. Other VoIP apps appear the same way once they log calls to the unified call log, with their icon and name, and their call and video buttons return through the app's Telecom account where it supports it; if the app has not registered its account yet after a reboot, Dialer asks you to try again instead of falling back to the SIM.
+
+  ![WhatsApp voice and video calls in Phone Recents with the app icon, call type and missed-call badge](screenshots/unified-call-history.png)
 
 ## Fixes
 
-Boot, display, performance, audio, connectivity and the long-term kernel baseline.
-
-### Boot
-
-- Precompiled odex/vdex stay in `system.img`, so SystemUI, Settings and Launcher no longer run from the APK.
-- `ro.cp_system_other_odex` removed, so the first boot no longer waits for a non-existent `system_other`.
-- Both CPU clusters run at `performance` with `mq-deadline` and 512 KB read-ahead until boot completes, then return to `schedutil` and 128 KB read-ahead.
-- Per-node, per-permission and per-attribute shell forks removed from the init scripts.
-- ueventd nodes created from init and the ION label fixed, so graphics come up on the first boot.
-- Unused console shell and the leftover `loggy` logger no longer run during boot.
-
-### Display
-
-- Stock font and density defaults instead of the 1.15 scale and 380 dpi.
-- The virtual navigation bar no longer flashes during boot.
-- Moving a video on screen no longer stalls playback for about 2 s.
-- Background blur is available behind Quick Settings, the notification shade and recents; it can be turned off in Settings > Accessibility > Color and motion.
-- The sdm660 display `soong_namespace` is restored after a source sync, so release builds no longer fail when `vendor/blackberry/sdm660-common` imports it.
-
-### Performance
-
-- Pressing Recents or opening Quick Settings now starts at a boosted CPU frequency instead of ramping up from idle, matching the CalyxOS input boost.
-- `schedutil` changes frequency without a rate limit and WALT rotates heavy tasks onto the big cluster, matching CalyxOS.
-- zram selects lz4 explicitly, swappiness is 100 and `vfs_cache_pressure` is 50, so the launcher and recents tasks stay resident like on CalyxOS. zram stays at 2.5 GB (CalyxOS uses 2 GB), which is only extra headroom.
-- Dirty pages are flushed earlier and in smaller batches (5% background, 2 s expiry), so installs, downloads and photo sync no longer stall the eMMC for seconds.
-- dm-crypt volumes are marked non-rotational, so the block layer does not apply seek heuristics to flash.
-- LPM retention is disabled, so the first frame after the screen turns on is no longer delayed by about a second.
-- The extra frame buffer is removed, lowering input-to-display latency.
-
-### Audio
-
-- A USB-C headset plugged in during a call now moves the call audio to it.
-- A wired headset with mic maps to a real `voice-headset` mixer path instead of a missing one.
-- Ring and notification volume curves reach a usable low level.
-- **Music no longer plays over the car's Bluetooth call audio during a VoIP call such as WhatsApp: media sessions are paused when the audio mode changes to call or in-communication, and only the sessions paused by this code are resumed when the call ends. Muting and audio-focus locking are not used, so call ringtones and unrelated apps are unaffected.**
-
-### Camera and fingerprint
-
-- The camera HAL loads again, so the camera and the torch work.
-- `/data/goodix` is created with the right SELinux rules and fingerprint recognition is stable.
-
-### Connectivity
-
-- Mobile data works without Wi-Fi, as the IWLAN poll no longer stalls at `POWER_OFF`.
-
-### Kernel
-
-- Updated the 4.19 kernel from `4.19.325-cip128` to `4.19.325-cip137` with a fresh three-way merge, preserving every KEY2/Android porter fix and CIP security fix instead of replacing conflicted files wholesale.
-- Version strings now report `4.19.325-cip137-st21`, so the Wi-Fi module is rebuilt with matching vermagic.
-- Added a 4.19 compatibility alias `timer_delete_sync()` → `del_timer_sync()` so newer CIP backports compile on this tree.
-- F2FS: kept the porter `f2fs_err`/`f2fs_info` logging API, extent-cache and iostat changes while taking CIP's read-only recovery, orphan-entry validation and writeback ordering fixes; the new orphan-entry error uses the local logging API.
-- Networking: kept the local LWT BPF headroom crash fix while taking CIP's `LL_RESERVED_SPACE()` sizing, plus CIP fixes in BPF tail-call attach types, connlimit, nf_conncount, IPv6 fib dumps, QRTR and rmnet.
-- ALSA compress offload: kept the porter non-blocking drain/partial-drain rework and exported `snd_compress_free()` while dropping the unused legacy registration API.
-- DVB: restored CIP's `dvb_ringbuffer_reset()` on reopen so the ring buffer waitqueue is not reinitialised while in use.
-- Preserved local Wi-Fi fixes in `ce_main.c`/`htt_h2t.c`, the `ibmpex.c` NULL-check/cleanup fix, Android HID/USB-gadget/MMC/QCOM fixes, and the ARM64 CPU-errata MIDR lists alongside CIP's repeat-TLBI list.
-
-### Keyboard
-
-- Layout overlays no longer replace the built-in Alt/Sym character map.
-- German QWERTZ mapping corrected.
-
-### Hardware keys
-
-- Ctrl and Tab remaps now also apply to the Convenience key.
-- Home launcher is no longer offered for the Sym, Function or Convenience key.
-
-### Lock screen
-
-- PIN entry no longer queries Settings and `KeyCharacterMap` on every key press.
-- Hidden PIN text no longer runs two animators per keystroke.
-- Fingerprint unlock and reject haptics always use the device's full-strength biometric constants instead of the weak MSDL tokens.
-
-### Haptics
-
-- Physical key and button feedback uses full-amplitude waveforms for long press, virtual key, keyboard tap, context click, confirm/reject and power long-press.
-- Fingerprint unlock uses a longer full-strength pulse and the reject pattern is longer, so the motor has time to spin up and the vibration is clearly felt.
-
-### Settings and backlight
-
-- Lift to check phone, one-handed mode and Circle to Search are no longer exposed.
-- Choosing a custom app in System > Buttons no longer crashes Settings; the per-trigger app settings are now registered with the settings provider.
-- The double-press power gesture no longer opens the stock app list or shows a separate App entry; it uses the same icon picker as the other button pickers.
-- Navigation key and keyboard backlight stay static when adaptive brightness is off.
-- Settings rows use a 60dp height with 8dp text padding, so the root page and every submenu are a little more compact without feeling cramped.
-- `mq-deadline` with 128 KB read-ahead after boot reduces Settings scrolling jank.
-
-### Updater
-
-- System update > Recent changes opens the `lineageos_ota` repository's rendered Markdown changelog (`changelog.md`) instead of the generic download.lineageos.org device changes page.
-
-### Security and certification
-
-- Builds are signed with dedicated kurdworld/LineageOS release keys. Private keys live only in the owner-only `$HOME/.lineageos-keys` store and are linked locally as `vendor/lineage-priv/keys`; AOSP test keys, development keys and keys from other projects are not used.
-- Build user and host are fixed to `kurdworld`/`lineageos`, so the local account never appears in build properties or fingerprints.
-- The build and publish scripts refuse test-key output; the publisher checks the OTA certificate before touching the feed.
-- SELinux `mac_permissions.xml` generation uses the kurdworld `releasekey` certificate instead of a missing AOSP `testkey` path, so release builds no longer need any test key in the private key store.
-- SELinux stays enforcing with rules for diagnostics, camera, LED, fingerprint and storage.
-- The device passes Play certification with the new CTS overlay.
-
----
-
-OTA feed: [athena.json](https://raw.githubusercontent.com/kurdworld/lineageos_ota/main/athena.json) · Source: [lineageos_ota](https://github.com/kurdworld/lineageos_ota)
+- **Camera privacy:** Turning camera access off now keeps the camera off. Instead of switching the sensor to a black test pattern while it stayed powered, CameraService disconnects the app and returns `ERROR_CAMERA_DISABLED` until the camera is unblocked. Turning the camera off with the Quick Settings tile also ends a session that is already streaming, and switching between photo and video cannot reopen it.
+- **Recents blur:** Opening Recents and switching apps no longer stutters on the full-screen wallpaper blur. The render engine now blurs at half the previous linear resolution, cutting the blur work to roughly a quarter while the visible blur strength stays the same. Blur remains on in Recents, the notification shade and the rest of the UI.
+- **Responsiveness:** Touching the screen now holds both CPU clusters at 1.4 GHz or higher, with a memory bus floor, until the screen stops changing; the old touch boost ended after only 58 ms. Opening an app runs both clusters and the memory bus at full speed for up to 5 seconds, ending as soon as the app is drawn, and blur in the notification shade and Recents gets a GPU floor. Swiping between home screens and through Recents drops far fewer frames, and the clocks return to normal as soon as the phone is idle. Battery Saver limits still apply.
+- **Display and timeout:** The screen turns off after 30 seconds by default; installs still carrying the old 30-minute, 60-second or 15-second default are migrated on the next boot. Car and desk dock modes no longer hold the screen awake while charging, and the Developer options Stay awake switch is off by default. Display size defaults to 380 dpi and font scale to 1.0.
+- **Video playback:** Moving a video on screen in apps such as X no longer stalls playback for about two seconds; the hardware decoder reconnects to its new surface with the correct generation number.
+- **Browsers:** Brave and Chromium tabs no longer crash on the 4.19 kernel; the sandboxed zygote ignores capabilities the kernel does not recognise, as the Java zygote already did.
+- **Boot:** The virtual navigation bar no longer flashes during boot on the KEY2, which has no on-screen navigation bar.
+- **Tap to sleep:** The Tap to sleep option has been removed from Display settings, and the double-tap-to-sleep gesture is disabled by default.
+- **Touchpad:** Three-finger movement scrolls like any other swipe, and swiping no longer crashes the foreground app: the touchpad handler reads the reverse-scrolling setting as the current user instead of asking for another user's settings.
+- **Haptics:** Physical key and button feedback now uses full-amplitude waveforms for long press, virtual key, keyboard tap, context click and power long-press. Fingerprint unlock and reject also use the device's full-strength biometric constants with longer pulses, giving the motor time to spin up so the feedback is clearly felt.
+- **Settings:** Choosing a Custom app in System > Buttons no longer crashes Settings. Pages that query the radio no longer freeze for about two seconds. Other Settings menus now use the same compact 60dp rows with 8dp text padding as the home page. The System > Gestures menu is no longer exposed, and One-handed mode and Circle to Search are removed from Settings as well.
+- **Encryption and key storage:** PIN and fingerprint verification stay hardware-backed through the QTI gatekeeper/keymaster TEE, and enrollment works after the encryption changes. TEE keystore keys work, and the keystore2 shared-secret handshake no longer retries the AOSP KeyMint 4.0 software service forever.
+- **Navigation buttons and backlight:** The navigation buttons no longer blink on and off while the phone is charging and connected to Android Auto, and the physical keyboard backlight no longer flickers while the screen brightness changes. Setting the button light timeout to Disabled now keeps the buttons lit, and the brightness sliders follow your finger and reach full brightness at the end.
+- **Calls:** Incoming WhatsApp, Signal and Telegram calls no longer end before you can answer them. Calls made over Wi-Fi or the internet now use the phone's proper call audio, so sound works correctly through the earpiece, speaker, wired headset and Bluetooth. Music playing over the car's Bluetooth call audio is paused when a VoIP call starts and resumed when it ends.
+- **Wi-Fi calling and mobile data:** Mobile data works without Wi-Fi because the IWLAN poll no longer stalls at `POWER_OFF`. Calls over Wi-Fi no longer depend on experimental services, and outgoing Wi-Fi calls now work in aeroplane mode with only Wi-Fi connected. A permissions problem that could affect some carrier features has also been fixed.
+- **Setup Wizard:** Setup Wizard buttons are back to their normal size. The large Start and accessibility buttons, the footer buttons, and the theme and navigation toggles now match the rest of the system instead of being oversized.
